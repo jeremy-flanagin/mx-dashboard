@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-text-light: #ABABAB;
+}
+
+.crisp-edges {
+  image-rendering: crisp-edges;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
