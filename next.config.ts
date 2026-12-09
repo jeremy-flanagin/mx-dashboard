@@ -12,7 +12,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  allowedDevOrigins: ['127.0.0.1']
+  allowedDevOrigins: ['127.0.0.1'],
+  compiler: {
+    removeConsole: {
+      exclude: ['error'],
+    },
+  },
 };
 
 export default nextConfig;
