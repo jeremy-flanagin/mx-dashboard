@@ -1,5 +1,6 @@
 import 'server-only'
 import z from "zod"
+import { JWTPayload } from "jose";
 
 export const UserSession = z.object({
     uuid: z.uuid(),
@@ -8,3 +9,9 @@ export const UserSession = z.object({
 })
 
 export type UserSession = z.infer<typeof UserSession>
+
+export interface SessionPayload extends JWTPayload {
+    userId: string,
+    expiresAt: Date,
+    sessionId: string
+}

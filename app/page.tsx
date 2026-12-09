@@ -1,5 +1,5 @@
-import NotFound from "next/dist/client/components/builtin/not-found";
+import Default from "next/dist/client/components/builtin/default";
 
 export default function Page() {
-    return NotFound()
+    return Default()
 }
