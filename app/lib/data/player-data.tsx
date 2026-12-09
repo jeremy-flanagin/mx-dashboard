@@ -1,19 +1,12 @@
 import 'server-only';
-import postgres from "postgres";
-
-const sql = postgres(process.env.DATABASE_URL!, {
-    ssl: false,
-    user: process.env.DATABASE_USERNAME!,
-    password: process.env.DATABASE_PASSWORD!,
-});
-
+import { sql } from "@/app/lib/data/db";
 
 export async function getUsername(uuid: string) {
     let result;
     try {
         result = await sql`SELECT name
-                                 FROM Player
-                                 WHERE playerid = ${uuid};`;
+                           FROM player
+                           WHERE player.playerid = ${uuid};`;
     } catch (error) {
         console.log(error);
         return null;

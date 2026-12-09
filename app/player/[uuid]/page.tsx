@@ -8,13 +8,6 @@ import StatisticTable from "@/app/ui/player/statistic-table";
 
 export const instant = false
 
-export default async function Player({
-   params
-}: {
-   params: Promise<{uuid: string}>
-}) {
-    const { uuid } = await params
-    permanentRedirect(`${uuid}/overview`)
 export default async function Player(props: PageProps<'/player/[uuid]'>) {
     const result = await props.params
     const { uuid } = PLAYER_ROUTER_OBJ.parse(result)
@@ -30,6 +23,9 @@ export default async function Player(props: PageProps<'/player/[uuid]'>) {
                   timeAmount: default_time,
                   timeType: timesSelection[default_timeUnit][0] as string
               }).then(r => r)}/>
+            </Suspense>
+            <Suspense>
+                <StatisticTable uuid={uuid}/>
             </Suspense>
         </div>
     )
