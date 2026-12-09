@@ -11,7 +11,7 @@ export default function ViolationSkeleton() {
 
     return (
         <div className="flex justify-center">
-            <div className="flex flex-col justify-center rounded-2xl bg-[#1A1A1A] w-50 h-40 shadow-2xl shadow-gray-800">
+            <div className="flex flex-col justify-center rounded-2xl bg-[#32323B] w-50 h-40 shadow-2xl shadow-gray-800">
                 <p className={`text-white ${sans.className}`}>Fetching Violations...</p>
             </div>
         </div>
