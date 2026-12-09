@@ -1,5 +1,6 @@
 import 'server-only';
 import { sql } from "@/app/lib/data/db";
+import {StatisticData} from "@/app/lib/definitions";
 
 export async function getUsername(uuid: string) {
     let result;
@@ -55,4 +56,30 @@ export async function getViolations({uuid, timeType, timeAmount}: {uuid: string,
     }
     const violations = result[0].vl as number;
     return violations
+}
+
+export async function getCheckTableStatistics(uuid: string, filter: string, offset: number, limit: number): Promise<StatisticData[] | null>{
+    const result = await sql`
+        SELECT ct.name as "check", metric, datetime, value
+        FROM CheckValue as cv
+         LEFT JOIN CheckType as ct on ct.checktype = cv.checktype
+        WHERE cv.playerid = ${uuid}
+        OFFSET ${offset}
+        LIMIT ${limit}
+    `;
+
+    const statData: StatisticData[] = [];
+    const resultLen = result.length;
+    for (let i = 0; i < resultLen; ++i) {
+        const row = result[i];
+        statData[i] = {
+            id: i.toString(),
+            check: row.check,
+            metric: row.metric,
+            dateTime: row.datetime,
+            value: row.value,
+        }
+    }
+
+    return statData;
 }
