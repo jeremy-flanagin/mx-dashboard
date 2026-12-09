@@ -1,0 +1,3 @@
+interface ViolationResult {
+    times: number;
+}
