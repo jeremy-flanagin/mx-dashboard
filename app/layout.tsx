@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${soraSans.variable} antialiased`}
     >
-        <body className="bg-[#34343C] text-[#FFFFFF]">
+        <body className="bg-[#12121B] text-[#FFFFFF]">
             {children}
         </body>
     </html>

@@ -3,6 +3,8 @@ import TopNav from "@/app/ui/player/top-nav";
 import React, { Suspense } from "react";
 import {PLAYER_ROUTER_OBJ} from "@/app/lib/types";
 import UserLogoSkeleton from "@/app/ui/player/user-logo-skeleton";
+import {ErrorMessage} from "next/dist/next-devtools/dev-overlay/components/errors/error-message/error-message";
+import Error from "next/dist/client/components/builtin/app-error";
 
 export default async function Layout({
     children,
@@ -12,14 +14,14 @@ export default async function Layout({
     params: Promise<{uuid: string}>
 }) {
     const result = await params
-    const { uuid } = PLAYER_ROUTER_OBJ.parse(result)
+    const {uuid} = PLAYER_ROUTER_OBJ.parse(result)
 
     return (
         <div>
-            <div className="flex flex-col bg-[#23232B] justify-center items-center md:pt-2 border-b-5 border-blue-900">
-                <Suspense fallback={<><UserLogoSkeleton/><p>Loading Player...</p></>}>
+            <div
+                className="flex flex-col md:flex-row md:p-3">
+                <Suspense fallback={<div><UserLogoSkeleton/><p>Loading Player...</p></div>}>
                     <UserLogo uuid={uuid}/>
-                    <TopNav uuid={uuid}/>
                 </Suspense>
             </div>
             <div>
