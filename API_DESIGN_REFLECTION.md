@@ -1,8 +1,10 @@
 ### Client-Server Architecture Reflection
 The project consists of three components:
-    1. The plugin (for a Minecraft, a game, server)
-    2. A database
-    3. The dashboard
+<ol>
+    <li>The plugin (for a Minecraft, a game, server)</li>
+    <li>A database</li>
+    <li>The dashboard</li>
+</ol>
 Ideally the components are all run on separate servers but the database may optionally be located on either server. The plugin and the dashboard do not directly communicate with each-other but instead pass along information by using the database.
 
 The plugin communicates with the database through a WebSocket created on-demand and uses the Java SQL library to handle queries.
